@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NEER Q3 2026 — Round 3: Jackson Hole Activities & Restaurants</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#F9F7F4;color:#1C2B3A;}
+.hero{padding:48px 24px 40px;text-align:center;}
+.hero-eye{font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,38px);font-weight:900;margin-bottom:8px;line-height:1.2;}
+.hero-sub{font-size:13px;opacity:.8;max-width:500px;margin:0 auto 20px;line-height:1.7;}
+.hero-pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;}
+.hp{border-radius:100px;padding:5px 14px;font-size:11px;}
+.main{max-width:860px;margin:0 auto;padding:0 20px 60px;}
+.divider{height:1px;background:#E2D9CE;margin:32px 0;}
+.section-header{text-align:center;margin-bottom:20px;}
+.sn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:13px;font-weight:500;color:#fff;margin-bottom:8px;}
+.section-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:5px;}
+.section-sub{font-size:13px;color:#8A7B6C;}
+.vote-section{margin-bottom:36px;}
+/* activity options */
+.act-options{display:grid;gap:10px;}
+.act-opt{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:12px;border:1.5px solid #E2D9CE;background:#F9F7F4;transition:all .15s;}
+.act-opt:hover{background:#fff;}
+.choice-btns{display:flex;flex-direction:column;gap:5px;flex-shrink:0;}
+.cb{font-size:10px;font-weight:600;padding:4px 9px;border-radius:100px;border:1.5px solid #C0B4A8;background:#fff;cursor:pointer;color:#8A7B6C;transition:all .15s;font-family:'DM Sans',sans-serif;}
+.act-name{font-size:13px;font-weight:500;color:#1C2B3A;margin-bottom:3px;}
+.act-desc{font-size:12px;color:#7A6E64;line-height:1.5;}
+.act-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
+.at{font-size:10px;padding:2px 8px;border-radius:100px;background:#E8DDD0;color:#6B5F52;}
+/* checkboxes */
+.wed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;}
+.wed-opt{background:#fff;border:.5px solid #E2D9CE;border-radius:12px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:all .15s;}
+.wed-opt:hover{border-color:#C0B4A8;}
+.wed-check{width:18px;height:18px;border-radius:4px;border:1.5px solid #C0B4A8;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;margin-top:1px;transition:all .15s;}
+.wed-icon{font-size:18px;margin-bottom:3px;}
+.wed-name{font-size:12px;font-weight:500;color:#1C2B3A;margin-bottom:2px;}
+.wed-note{font-size:11px;color:#8A7B6C;}
+/* summary + submit */
+.summary{border-radius:16px;padding:24px;margin-top:24px;display:none;}
+.summary.visible{display:block;}
+.sum-title{font-family:'Playfair Display',serif;font-size:17px;margin-bottom:14px;}
+.sum-row{display:flex;gap:10px;margin-bottom:8px;font-size:13px;}
+.sum-lbl{opacity:.6;min-width:160px;flex-shrink:0;}
+.sum-val{font-weight:500;}
+.sum-wed{display:flex;flex-direction:column;gap:3px;}
+.submit-btn{margin-top:18px;border:none;padding:13px 32px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .15s;color:#fff;}
+.submit-btn:hover{opacity:.85;}
+.vote-note{text-align:center;margin-top:24px;font-size:13px;color:#8A7B6C;}
+.vote-note strong{color:#1C2B3A;}
+a.place-link{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(0,0,0,.25);}
+a.place-link:hover{opacity:.75;}
+#voteSuccess{display:none;margin-top:12px;border-radius:8px;padding:12px 14px;font-size:13px;}
+#voteError{display:none;margin-top:12px;border-radius:8px;padding:12px 14px;font-size:13px;background:rgba(255,80,80,.1);}
+
+body{background:#FDF8F1;}
+.hero{background:linear-gradient(135deg,#1C2B3A,#3D2A0E);color:#fff;}
+.hero-eye{color:#C8893C;}
+.hp{background:rgba(200,137,60,.2);color:#F5E8D2;}
+.sn{background:#C8893C;}
+.act-opt.choice-1{border-color:#C8893C;background:#FDF8F1;}
+.act-opt.choice-2{border-color:rgba(200,137,60,.45);background:#FDF8F1;}
+.cb1.active{background:#C8893C;border-color:#C8893C;color:#fff;}
+.cb2.active{background:#F5E8D2;border-color:#C8893C;color:#8A5A1E;}
+.wed-opt.selected-wed{border-color:#C8893C;background:#FDF8F1;}
+.wed-opt.selected-wed .wed-check{background:#C8893C;border-color:#C8893C;}
+.summary{background:#1C2B3A;color:#fff;}
+.sum-title{color:#C8893C;}
+.submit-btn{background:#C8893C;}
+#voteSuccess{background:rgba(45,92,63,.2);color:#D4EAD9;}
+</style></head><body>
+
+  <!-- Already voted check -->
+  <div id="already-voted" style="display:none;max-width:600px;margin:60px auto;text-align:center;font-family:'DM Sans',sans-serif;padding:40px 24px;">
+    <div style="font-size:48px;margin-bottom:16px;">✅</div>
+    <div style="font-size:22px;font-weight:700;color:#1C2B3A;margin-bottom:8px;">You've already voted</div>
+    <div style="font-size:14px;color:#6B5F52;line-height:1.7;">Your vote has been recorded. If you believe this is an error, please contact <strong>Josh</strong>.</div>
+  </div>
+  <div id="vote-content">
+<div style="background:#2D5C3F;color:#fff;text-align:center;padding:12px 24px;font-size:13px;font-family:'DM Sans',sans-serif;">
+  ✅ <strong>Confirmed date: August 17–20, 2026</strong> &nbsp;·&nbsp; Mon arrival · Tue meeting + activity · Wed your own time · Thu fly home
+</div>
+<div class="hero">
+  <div class="hero-eye">NEER WECC/CAISO Q3 2026 · Round 3</div>
+  <h1>Jackson Hole, Wyoming<br>Activities &amp; Restaurants</h1>
+  <p class="hero-sub">You've voted for Jackson Hole — now help us plan the details. Vote on your preferred Tuesday activity, dinner, and Wednesday options.</p>
+  <div class="hero-pills">
+    <span class="hp">🏨 Trailborn Jackson Hole</span>
+    <span class="hp">✅ Confirmed: August 17–20, 2026</span>
+    <span class="hp">✈️ Fly into JAC</span>
+    <span class="hp">🗳 Deadline: July 10, 2026</span>
+  </div>
+</div>
+
+<div style="max-width:860px;margin:20px auto 0;padding:0 20px;">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+    <div style="background:#E8F5EE;border:1px solid #B8D9C5;border-radius:12px;padding:12px 14px;text-align:center;">
+      <div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#2D5C3F;margin-bottom:3px;">Round 1 — Complete ✓</div>
+      <div style="font-size:12px;font-weight:500;color:#1C2B3A;">📅 Preferred Dates</div>
+    </div>
+    <div style="background:#E8F5EE;border:1px solid #B8D9C5;border-radius:12px;padding:12px 14px;text-align:center;">
+      <div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#2D5C3F;margin-bottom:3px;">Round 2 — Complete ✓</div>
+      <div style="font-size:12px;font-weight:500;color:#1C2B3A;">📍 Destination Selected</div>
+    </div>
+    <div style="background:#1C2B3A;border:1px solid #1C2B3A;border-radius:12px;padding:12px 14px;text-align:center;">
+      <div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#C8893C;margin-bottom:3px;">Round 3 — Active</div>
+      <div style="font-size:12px;font-weight:500;color:#fff;">🎯 Activities &amp; Restaurants</div>
+    </div>
+  </div>
+</div>
+<div class="main">
+
+<div class="vote-section">
+  <div class="section-header">
+    <div class="sn">1</div>
+    <div class="section-title">Tuesday Afternoon Outing</div>
+    <div class="section-sub">Meeting ends at 1pm — pick your 1st and 2nd choice activity</div>
+  </div>
+  <div class="act-options" id="act-section">
+        <div class="act-opt">
+          <div class="choice-btns"><button class="cb cb1" onclick="selectAct(this.closest('.act-opt'),1)">1st</button><button class="cb cb2" onclick="selectAct(this.closest('.act-opt'),2)">2nd</button></div>
+          <div class="act-content"><div class="act-name">🐴 Spring Creek Ranch — Guided Horseback Ride</div><div class="act-desc">1-hour guided trail ride 700 ft above Jackson with panoramic Teton views. All skill levels welcome. 5 min from hotel.</div><div class="act-tags"><span class="at">$85/person</span><span class="at">All levels</span><span class="at">5 min from hotel</span></div></div>
+        </div>
+        <div class="act-opt">
+          <div class="choice-btns"><button class="cb cb1" onclick="selectAct(this.closest('.act-opt'),1)">1st</button><button class="cb cb2" onclick="selectAct(this.closest('.act-opt'),2)">2nd</button></div>
+          <div class="act-content"><div class="act-name">🌊 Snake River Scenic Float</div><div class="act-desc">Calm guided float through Grand Teton NP — guides row, you relax. Eagles, beavers, otters, Teton backdrop. Back by 5pm.</div><div class="act-tags"><span class="at">~$75/person</span><span class="at">Zero effort</span><span class="at">20 min from hotel</span></div></div>
+        </div>
+        <div class="act-opt">
+          <div class="choice-btns"><button class="cb cb1" onclick="selectAct(this.closest('.act-opt'),1)">1st</button><button class="cb cb2" onclick="selectAct(this.closest('.act-opt'),2)">2nd</button></div>
+          <div class="act-content"><div class="act-name">🦬 Private Grand Teton Wildlife Safari</div><div class="act-desc">Private guided vehicle tour of Grand Teton NP. Moose, bison, eagles, elk in velvet. Stay dry in a climate-controlled vehicle.</div><div class="act-tags"><span class="at">~$100–150/person</span><span class="at">Professional guide</span><span class="at">20 min from hotel</span></div></div>
+        </div>
+        <div class="act-opt">
+          <div class="choice-btns"><button class="cb cb1" onclick="selectAct(this.closest('.act-opt'),1)">1st</button><button class="cb cb2" onclick="selectAct(this.closest('.act-opt'),2)">2nd</button></div>
+          <div class="act-content"><div class="act-name">🐴 Heart Six Ranch — Wilderness Horseback Ride</div><div class="act-desc">2-hour guided ride through Bridger-Teton National Forest. More remote and rugged than Spring Creek Ranch. Grand Teton views.</div><div class="act-tags"><span class="at">$125/person</span><span class="at">All skill levels</span><span class="at">35 min from hotel</span></div></div>
+        </div>
+        <div class="act-opt">
+          <div class="choice-btns"><button class="cb cb1" onclick="selectAct(this.closest('.act-opt'),1)">1st</button><button class="cb cb2" onclick="selectAct(this.closest('.act-opt'),2)">2nd</button></div>
+          <div class="act-content"><div class="act-name">🌊 Snake River Whitewater Rafting</div><div class="act-desc">Class III-IV whitewater on the Snake River Canyon. Half-day guided trip through dramatic basalt canyon walls.</div><div class="act-tags"><span class="at">Class III-IV</span><span class="at">Half-day guided</span><span class="at">30 min from hotel</span></div></div>
+        </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="vote-section">
+  <div class="section-header">
+    <div class="sn">2</div>
+    <div class="section-title">Tuesday Team Dinner</div>
+    <div class="section-sub">Pick your 1st and 2nd choice restaurant</div>
+  </div>
+  <div class="act-options" id="din-section">
+        <div class="act-opt">
+          <div class="choice-btns"><button class="cb cb1" onclick="selectDin(this.closest('.act-opt'),1)">1st</button><button class="cb cb2" onclick="selectDin(this.closest('.act-opt'),2)">2nd</button></div>
+          <div class="act-content"><div class="act-name">🍽 Wild Sage — The Rusty Parrot</div><div class="act-desc">Jackson's only AAA Four Diamond restaurant. Braised bison, elk bolognese, wild boar chop. Private room available — call to confirm for 15–20.</div><div class="act-tags"><span class="at">AAA 4 Diamond</span><span class="at">Wild game</span><span class="at">Call to confirm group size</span><span class="at">$$$$</span></div></div>
+        </div>
+        <div class="act-opt">
+          <div class="choice-btns"><button class="cb cb1" onclick="selectDin(this.closest('.act-opt'),1)">1st</button><button class="cb cb2" onclick="selectDin(this.closest('.act-opt'),2)">2nd</button></div>
+          <div class="act-content"><div class="act-name">🍣 Kampai Jackson Hole</div><div class="act-desc">#1 OpenTable Jackson Hole. Elevated Japanese cuisine from a Nobu-trained chef. Exceptional sushi, craft cocktails, warm mountain design.</div><div class="act-tags"><span class="at">#1 OpenTable Jackson</span><span class="at">Elevated Japanese</span><span class="at">$$$$</span><span class="at">5 min walk</span></div></div>
+        </div>
+        <div class="act-opt">
+          <div class="choice-btns"><button class="cb cb1" onclick="selectDin(this.closest('.act-opt'),1)">1st</button><button class="cb cb2" onclick="selectDin(this.closest('.act-opt'),2)">2nd</button></div>
+          <div class="act-content"><div class="act-name">🥩 The Kitchen</div><div class="act-desc">Gavin Fine's flagship New American — seasonal locally sourced menu, Lockhart Ranch beef, Idaho trout, Vertical Harvest greens.</div><div class="act-tags"><span class="at">New American</span><span class="at">Farm-to-table</span><span class="at">$$$</span><span class="at">5 min walk</span></div></div>
+        </div>
+        <div class="act-opt">
+          <div class="choice-btns"><button class="cb cb1" onclick="selectDin(this.closest('.act-opt'),1)">1st</button><button class="cb cb2" onclick="selectDin(this.closest('.act-opt'),2)">2nd</button></div>
+          <div class="act-content"><div class="act-name">🦌 Gun Barrel Steak & Game House</div><div class="act-desc">Elk, bison, wild boar, antelope, and prime beef in a classic Western lodge. Group dining available. The quintessential Wyoming dinner.</div><div class="act-tags"><span class="at">Elk · bison · wild game</span><span class="at">Western lodge</span><span class="at">$$$</span><span class="at">5 min walk</span></div></div>
+        </div>
+        <div class="act-opt">
+          <div class="choice-btns"><button class="cb cb1" onclick="selectDin(this.closest('.act-opt'),1)">1st</button><button class="cb cb2" onclick="selectDin(this.closest('.act-opt'),2)">2nd</button></div>
+          <div class="act-content"><div class="act-name">🍝 Il Villaggio Osteria</div><div class="act-desc">Best Italian in Wyoming — handmade pastas, wood-fired dishes, extensive wine list. Located at Teton Village with ski run views.</div><div class="act-tags"><span class="at">Italian · handmade pasta</span><span class="at">$$$</span><span class="at">Teton Village · 20 min drive</span></div></div>
+        </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="vote-section">
+  <div class="section-header">
+    <div class="sn">3</div>
+    <div class="section-title">Wednesday — Your Own Time</div>
+    <div class="section-sub">No required meetup — fly home or explore on your own. Check all that interest you.</div>
+  </div>
+  <div class="wed-grid">
+        <div class="wed-opt" onclick="toggleWed(this)"><div class="wed-check"></div><div><div class="wed-icon">🔫</div><div class="wed-name">Town Square Daily Shootout</div><div class="wed-note">Free · Mon–Sat 6pm · 4 min walk from Trailborn</div></div></div>
+        <div class="wed-opt" onclick="toggleWed(this)"><div class="wed-check"></div><div><div class="wed-icon">🐺</div><div class="wed-name">Yellowstone — Lamar Valley wolves + bison</div><div class="wed-note">90 min drive · wolf packs at dawn · Grand Prismatic</div></div></div>
+        <div class="wed-opt" onclick="toggleWed(this)"><div class="wed-check"></div><div><div class="wed-icon">🦬</div><div class="wed-name">Yellowstone — full park day</div><div class="wed-note">90 min drive · Old Faithful · Mammoth Hot Springs</div></div></div>
+        <div class="wed-opt" onclick="toggleWed(this)"><div class="wed-check"></div><div><div class="wed-icon">🦌</div><div class="wed-name">Grand Teton NP — wildlife + park</div><div class="wed-note">20 min from hotel · moose, elk, bison, eagles</div></div></div>
+        <div class="wed-opt" onclick="toggleWed(this)"><div class="wed-check"></div><div><div class="wed-icon">🤠</div><div class="wed-name">Jackson Hole Rodeo — Wednesday night</div><div class="wed-note">Every Wed + Sat · PRCA professional · bull riding · ~8pm</div></div></div>
+        <div class="wed-opt" onclick="toggleWed(this)"><div class="wed-check"></div><div><div class="wed-icon">🛍</div><div class="wed-name">Town Square shopping + Persephone Bakery</div><div class="wed-note">Wyoming souvenirs · best coffee · 4 min walk</div></div></div>
+        <div class="wed-opt" onclick="toggleWed(this)"><div class="wed-check"></div><div><div class="wed-icon">🎿</div><div class="wed-name">JHMR Aerial Tram + summit</div><div class="wed-note">10,450 ft · panoramic views · 20 min to JHMR</div></div></div>
+        <div class="wed-opt" onclick="toggleWed(this)"><div class="wed-check"></div><div><div class="wed-icon">🖼</div><div class="wed-name">Wildlife Art Museum + Palate lunch</div><div class="wed-note">Georgia O'Keeffe · elk refuge views · 15 min</div></div></div>
+        <div class="wed-opt" onclick="toggleWed(this)"><div class="wed-check"></div><div><div class="wed-icon">✈️</div><div class="wed-name">Fly home Wednesday or Thursday</div><div class="wed-note">Your schedule</div></div></div>
+  </div>
+</div>
+
+<form id="voteForm" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="aac5d853-e40b-4b87-ac15-215e265c4252">
+  <input type="hidden" name="subject" value="NEER Q3 2026 — Round 3 Jackson Hole Vote">
+  <input type="hidden" name="from_name" value="Team Vote (Anonymous)">
+  <input type="hidden" name="redirect" value="false">
+  <input type="hidden" id="f-act1" name="Tuesday Outing 1st Choice" value="">
+  <input type="hidden" id="f-act2" name="Tuesday Outing 2nd Choice" value="">
+  <input type="hidden" id="f-din1" name="Tuesday Dinner 1st Choice" value="">
+  <input type="hidden" id="f-din2" name="Tuesday Dinner 2nd Choice" value="">
+  <input type="hidden" id="f-wed" name="Wednesday Options" value="">
+</form>
+
+<div class="summary" id="summary">
+  <div class="sum-title">Your selections</div>
+  <div class="sum-row"><div class="sum-lbl">Tuesday outing — 1st</div><div class="sum-val" id="s-act1">—</div></div>
+  <div class="sum-row"><div class="sum-lbl">Tuesday outing — 2nd</div><div class="sum-val" id="s-act2">—</div></div>
+  <div class="sum-row"><div class="sum-lbl">Tuesday dinner — 1st</div><div class="sum-val" id="s-din1">—</div></div>
+  <div class="sum-row"><div class="sum-lbl">Tuesday dinner — 2nd</div><div class="sum-val" id="s-din2">—</div></div>
+  <div class="sum-row"><div class="sum-lbl">Wednesday options</div><div class="sum-val sum-wed" id="s-wed">—</div></div>
+  <button class="submit-btn" onclick="submitVote()" id="submitBtn">Submit My Vote →</button>
+  <div id="voteSuccess">✅ Vote submitted anonymously. Thank you!</div>
+  <div id="voteError">⚠️ Submission failed. Please email your choices to Josh.</div>
+</div>
+<div class="vote-note">Anonymous voting · Deadline <strong>July 10, 2026</strong> · Questions? Contact <strong>Josh</strong></div>
+
+</div>
+<script>
+
+  // Duplicate vote prevention
+  const VOTE_KEY = 'neer_round3_voted';
+  if(localStorage.getItem(VOTE_KEY)){
+    document.getElementById('already-voted').style.display='block';
+    document.getElementById('vote-content').style.display='none';
+  }
+  let selAct1=null,selAct2=null,selDin1=null,selDin2=null,selWedDin1=null,selWedDin2=null;
+  let selWed=[];
+  function toggleWed(el){
+    el.classList.toggle('selected-wed');
+    const icon=el.querySelector('.wed-icon')?el.querySelector('.wed-icon').textContent.trim():'';
+    const text=el.querySelector('.wed-name').textContent.trim();
+    const name=(icon?icon+' ':'')+text;
+    const check=el.querySelector('.wed-check');
+    if(el.classList.contains('selected-wed')){check.textContent='✓';if(!selWed.includes(name))selWed.push(name);}
+    else{check.textContent='';selWed=selWed.filter(n=>n!==name);}
+    updateSummary();
+  }
+
+  function selectAct(el,choice){
+    const name=el.querySelector('.act-name').textContent;
+    const all=document.querySelectorAll('#act-section .act-opt');
+    if(choice===1){
+      if(selAct2===name){selAct2=null;el.classList.remove('choice-2');const b=el.querySelector('.cb2');if(b)b.classList.remove('active');}
+      all.forEach(a=>{if(a!==el){a.classList.remove('choice-1');const b=a.querySelector('.cb1');if(b)b.classList.remove('active');}});
+      if(selAct1===name){selAct1=null;el.classList.remove('choice-1');const b=el.querySelector('.cb1');if(b)b.classList.remove('active');}
+      else{selAct1=name;el.classList.add('choice-1');const b=el.querySelector('.cb1');if(b)b.classList.add('active');}
+    }else{
+      if(selAct1===name){selAct1=null;el.classList.remove('choice-1');const b=el.querySelector('.cb1');if(b)b.classList.remove('active');}
+      all.forEach(a=>{if(a!==el){a.classList.remove('choice-2');const b=a.querySelector('.cb2');if(b)b.classList.remove('active');}});
+      if(selAct2===name){selAct2=null;el.classList.remove('choice-2');const b=el.querySelector('.cb2');if(b)b.classList.remove('active');}
+      else{selAct2=name;el.classList.add('choice-2');const b=el.querySelector('.cb2');if(b)b.classList.add('active');}
+    }
+    updateSummary();
+  }
+
+  function selectDin(el,choice){
+    const name=el.querySelector('.act-name').textContent;
+    const all=document.querySelectorAll('#din-section .act-opt');
+    if(choice===1){
+      if(selDin2===name){selDin2=null;el.classList.remove('choice-2');const b=el.querySelector('.cb2');if(b)b.classList.remove('active');}
+      all.forEach(a=>{if(a!==el){a.classList.remove('choice-1');const b=a.querySelector('.cb1');if(b)b.classList.remove('active');}});
+      if(selDin1===name){selDin1=null;el.classList.remove('choice-1');const b=el.querySelector('.cb1');if(b)b.classList.remove('active');}
+      else{selDin1=name;el.classList.add('choice-1');const b=el.querySelector('.cb1');if(b)b.classList.add('active');}
+    }else{
+      if(selDin1===name){selDin1=null;el.classList.remove('choice-1');const b=el.querySelector('.cb1');if(b)b.classList.remove('active');}
+      all.forEach(a=>{if(a!==el){a.classList.remove('choice-2');const b=a.querySelector('.cb2');if(b)b.classList.remove('active');}});
+      if(selDin2===name){selDin2=null;el.classList.remove('choice-2');const b=el.querySelector('.cb2');if(b)b.classList.remove('active');}
+      else{selDin2=name;el.classList.add('choice-2');const b=el.querySelector('.cb2');if(b)b.classList.add('active');}
+    }
+    updateSummary();
+  }
+
+  function selectWedDin(el,choice){
+    const name=el.querySelector('.act-name').textContent;
+    const all=document.querySelectorAll('#wed-din-section .act-opt');
+    if(choice===1){
+      if(selWedDin2===name){selWedDin2=null;el.classList.remove('choice-2');const b=el.querySelector('.cb2');if(b)b.classList.remove('active');}
+      all.forEach(a=>{if(a!==el){a.classList.remove('choice-1');const b=a.querySelector('.cb1');if(b)b.classList.remove('active');}});
+      if(selWedDin1===name){selWedDin1=null;el.classList.remove('choice-1');const b=el.querySelector('.cb1');if(b)b.classList.remove('active');}
+      else{selWedDin1=name;el.classList.add('choice-1');const b=el.querySelector('.cb1');if(b)b.classList.add('active');}
+    }else{
+      if(selWedDin1===name){selWedDin1=null;el.classList.remove('choice-1');const b=el.querySelector('.cb1');if(b)b.classList.remove('active');}
+      all.forEach(a=>{if(a!==el){a.classList.remove('choice-2');const b=a.querySelector('.cb2');if(b)b.classList.remove('active');}});
+      if(selWedDin2===name){selWedDin2=null;el.classList.remove('choice-2');const b=el.querySelector('.cb2');if(b)b.classList.remove('active');}
+      else{selWedDin2=name;el.classList.add('choice-2');const b=el.querySelector('.cb2');if(b)b.classList.add('active');}
+    }
+    updateSummary();
+  }
+
+  function updateSummary(){
+    document.getElementById('s-act1').textContent=selAct1||'—';
+    document.getElementById('s-act2').textContent=selAct2||'—';
+    document.getElementById('s-din1').textContent=selDin1||'—';
+    document.getElementById('s-din2').textContent=selDin2||'—';
+    const wdEl=document.getElementById('s-wdin1');if(wdEl)wdEl.textContent=selWedDin1||'—';
+    const wd2=document.getElementById('s-wdin2');if(wd2)wd2.textContent=selWedDin2||'—';
+    const wedEl=document.getElementById('s-wed');
+    if(wedEl)wedEl.innerHTML=selWed&&selWed.length?selWed.map(x=>`<span>${x}</span>`).join(''):'—';
+    const f1=document.getElementById('f-act1');if(f1)f1.value=selAct1||'';
+    const f2=document.getElementById('f-act2');if(f2)f2.value=selAct2||'';
+    const fd1=document.getElementById('f-din1');if(fd1)fd1.value=selDin1||'';
+    const fd2=document.getElementById('f-din2');if(fd2)fd2.value=selDin2||'';
+    const fw1=document.getElementById('f-wdin1');if(fw1)fw1.value=selWedDin1||'';
+    const fw2=document.getElementById('f-wdin2');if(fw2)fw2.value=selWedDin2||'';
+    const fw=document.getElementById('f-wed');if(fw)fw.value=selWed&&selWed.length?selWed.join(', '):'';
+    document.getElementById('summary').classList.add('visible');
+  }
+
+  function submitVote(){
+  if(!selAct1){alert('Please select at least a 1st choice for Tuesday outing.');return;}
+  localStorage.setItem(VOTE_KEY, '1');
+  document.getElementById('voteForm').submit();
+}
+</script>
+
+  </div><!-- end vote-content -->
+</body></html>
